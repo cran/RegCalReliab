@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>regcal_example</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">regcal_example</h1>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>The <strong>RegCalReliab</strong> package provides a unified
+framework for regression calibration under both external and internal
+reliability study designs. External reliability studies collect
+replicate measurements on a separate sample, while internal reliability
+studies collect replicates within the main study cohort. In both
+settings, regression calibration replaces the error-prone exposures with
+their estimated conditional expectations, thereby correcting bias and
+improving confidence interval coverage.</p>
+<p>This document demonstrates the use of <strong>RegCalReliab</strong>
+through simulation studies under a logistic regression model. We
+generate data with two error-prone exposures (z1, z2) and two error-free
+covariates (W1, W2), with a true odds ratio of 1.5 for each exposure.
+Results are compared between naïve analyses (ignoring measurement error)
+and regression calibration, highlighting the bias correction and
+improved inference provided by the method.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(RegCalReliab)</span></code></pre></div>
+</div>
+<div id="data-simulation-for-external" class="section level2">
+<h2>Data Simulation for External</h2>
+</div>
+<div id="setup" class="section level2">
+<h2>1. Setup</h2>
+<p>In this section we load packages, fix the seed, and define helper
+functions. We set the true slope <span class="math inline">\(\beta\)</span> = log(1.5), corresponding to a true
+odds ratio (OR) of 1.5 for each error-prone exposure.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">library</span>(mgcv)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt; Loading required package: nlme</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; This is mgcv 1.9-1. For overview type &#39;help(&quot;mgcv-package&quot;)&#39;.</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co"># Helper for measurement error</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>add_err <span class="ot">=</span> <span class="cf">function</span>(v, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="fl">0.4</span>)) v <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(v), <span class="dv">0</span>, sd)</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co"># True coefficient (on log-odds scale) and OR</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>beta <span class="ot">=</span> <span class="fu">log</span>(<span class="fl">1.5</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>OR_true <span class="ot">=</span> <span class="fl">1.5</span></span></code></pre></div>
+</div>
+<div id="one-simulation-replicate-for-external-logistic" class="section level2">
+<h2>2. One simulation replicate for External Logistic</h2>
+<p>A single call to simulate_once() generates one dataset and fits
+regression calibration.</p>
+<ul>
+<li><p>The main study has 1500 subjects.</p></li>
+<li><p>The external reliability study has 1500 subjects with 2, 3, or 4
+replicates per subject (padded with NA).</p></li>
+<li><p>Error-free covariates W1 (continuous) and W2 (binary) are
+included.</p></li>
+<li><p>The outcome Y is generated under a logistic model with slope
+log(1.5) for both exposures.</p></li>
+<li><p>We call RC_ExReliab() with link = “logistic” to obtain both naïve
+and corrected estimates.</p></li>
+</ul>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>simulate_once <span class="ot">=</span> <span class="cf">function</span>() {</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="co"># ---- True covariates ----</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  x <span class="ot">=</span> mgcv<span class="sc">::</span><span class="fu">rmvn</span>(<span class="dv">3000</span>, <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>), <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="fl">0.3</span>,<span class="fl">0.3</span>,<span class="dv">1</span>), <span class="dv">2</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  </span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="co"># Error-free covariates (W1 = continuous, W2 = binary)</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  W1_main <span class="ot">=</span> <span class="fu">rnorm</span>(<span class="dv">1500</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  W2_main <span class="ot">=</span> <span class="fu">rbinom</span>(<span class="dv">1500</span>, <span class="dv">1</span>, <span class="fl">0.5</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>  W1_rep  <span class="ot">=</span> <span class="fu">rnorm</span>(<span class="dv">1500</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>  W2_rep  <span class="ot">=</span> <span class="fu">rbinom</span>(<span class="dv">1500</span>, <span class="dv">1</span>, <span class="fl">0.5</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  </span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  <span class="co"># ---- Main study error-prone Z ----</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>  z.main <span class="ot">=</span> x[<span class="dv">1</span><span class="sc">:</span><span class="dv">1500</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="sc">+</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">1500</span><span class="sc">*</span><span class="dv">2</span>, <span class="dv">0</span>, <span class="fu">sqrt</span>(<span class="fl">0.4</span>)), <span class="dv">1500</span>, <span class="dv">2</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>  <span class="fu">colnames</span>(z.main) <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;z1&quot;</span>,<span class="st">&quot;z2&quot;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>  </span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>  <span class="co"># ---- External replicates for Z ----</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>  z1_rep <span class="ot">=</span> <span class="fu">rbind</span>(</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">1</span>]), <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">1</span>]), <span class="cn">NA</span>),</span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">1</span>]))</span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>  )</span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>  <span class="fu">colnames</span>(z1_rep) <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">&quot;z1_&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>  </span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>  z2_rep <span class="ot">=</span> <span class="fu">rbind</span>(</span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">2</span>]), <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">2</span>]), <span class="cn">NA</span>),</span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">2</span>]))</span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a>  )</span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>  <span class="fu">colnames</span>(z2_rep) <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">&quot;z2_&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a>  </span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a>  </span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a>  <span class="co"># ---- Outcome ----</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a>  p <span class="ot">=</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="fl">2.3</span> <span class="sc">+</span> beta<span class="sc">*</span><span class="fu">rowSums</span>(x[<span class="dv">1</span><span class="sc">:</span><span class="dv">1500</span>, ]) <span class="sc">+</span> <span class="fl">0.5</span><span class="sc">*</span>W1_main <span class="sc">-</span> <span class="fl">0.3</span><span class="sc">*</span>W2_main)</span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a>  Y <span class="ot">=</span> <span class="fu">rbinom</span>(<span class="dv">1500</span>, <span class="dv">1</span>, p)</span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a>  </span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a>  main_data <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>    <span class="at">Y =</span> Y,</span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a>    <span class="at">z1 =</span> z.main[, <span class="st">&quot;z1&quot;</span>],</span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a>    <span class="at">z2 =</span> z.main[, <span class="st">&quot;z2&quot;</span>],</span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a>    <span class="at">W1 =</span> W1_main,</span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a>    <span class="at">W2 =</span> W2_main</span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a>  )</span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a>  </span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a>  rep_data <span class="ot">=</span> <span class="fu">data.frame</span>(z1_rep, z2_rep, <span class="at">W1 =</span> W1_rep, <span class="at">W2 =</span> W2_rep, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a>  </span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>  <span class="co"># ---- Regression Calibration ----</span></span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a>  res <span class="ot">=</span> <span class="fu">RC_ExReliab</span>(</span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a>    <span class="at">formula =</span> Y <span class="sc">~</span> <span class="fu">z1</span>(z1_1, z1_2, z1_3, z1_4) <span class="sc">+</span> <span class="fu">z2</span>(z2_1, z2_2, z2_3, z2_4) <span class="sc">+</span> W1 <span class="sc">+</span> W2,</span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a>    <span class="at">main_data =</span> main_data,</span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a>    <span class="at">rep_data =</span> rep_data,</span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a>    <span class="at">link =</span> <span class="st">&quot;logistic&quot;</span></span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a>  )</span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a>  </span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a>  <span class="fu">return</span>(res)</span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="simulation-replicate" class="section level2">
+<h2>3. 100 simulation replicate</h2>
+<p>We repeat the entire simulation 100 times. Each run returns a results
+object containing two tables:</p>
+<p><strong>uncorrected</strong> = naïve logistic regression ignoring
+measurement error.</p>
+<p><strong>corrected</strong> = regression calibration estimates
+adjusted for error.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>B <span class="ot">=</span> <span class="dv">100</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>results_list <span class="ot">=</span> <span class="fu">replicate</span>(B, <span class="fu">simulate_once</span>(), <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co"># Extract naive + corrected tables</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>naive_tabs <span class="ot">=</span> <span class="fu">lapply</span>(results_list, <span class="cf">function</span>(x) x<span class="sc">$</span>uncorrected)</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>corrected_tabs <span class="ot">=</span> <span class="fu">lapply</span>(results_list, <span class="cf">function</span>(x) x<span class="sc">$</span>corrected)</span></code></pre></div>
+</div>
+<div id="average-estimates-across-simulations" class="section level2">
+<h2>4. Average estimates across simulations</h2>
+<p>We compute the Monte Carlo average of the parameter estimates across
+the 100 runs.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>avg_naive <span class="ot">=</span> <span class="fu">Reduce</span>(<span class="st">&quot;+&quot;</span>, naive_tabs) <span class="sc">/</span> B</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>avg_corrected <span class="ot">=</span> <span class="fu">Reduce</span>(<span class="st">&quot;+&quot;</span>, corrected_tabs) <span class="sc">/</span> B</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Average Naive Logistic Estimates (B = &quot;</span>, B, <span class="st">&quot;):</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; Average Naive Logistic Estimates (B = 100):</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(avg_naive, <span class="dv">5</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt;             Estimate Std. Error   z value Pr(&gt;|z|)      OR  CI.low CI.high</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; (Intercept) -2.42815    0.10346 -23.48130  0.00000 0.08867 0.07247 0.10850</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; z1           0.31217    0.07817   3.98303  0.00788 1.37202 1.17689 1.59956</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; z2           0.30522    0.07817   3.90866  0.00644 1.36085 1.16754 1.58622</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; W1           0.48754    0.09118   5.34146  0.00003 1.63443 1.36664 1.95482</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; W2          -0.29440    0.17911  -1.63803  0.20679 0.75665 0.53294 1.07444</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Average Corrected Logistic Estimates (B = &quot;</span>, B, <span class="st">&quot;):</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; Average Corrected Logistic Estimates (B = 100):</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(avg_corrected, <span class="dv">5</span>))</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt;             Estimate Std. Error   z value Pr(&gt;|z|)      OR  CI.low CI.high</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; (Intercept) -2.42815    0.10358 -23.46051  2.00000 0.08867 0.07245 0.10853</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; z1           0.40940    0.11609   3.52319  0.02041 1.51921 1.20951 1.90864</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; z2           0.39907    0.11638   3.43776  0.01553 1.50019 1.19418 1.88504</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; W1           0.48707    0.09112   5.35650  0.00003 1.63355 1.36619 1.95351</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt; W2          -0.29554    0.17953  -1.64100  1.76609 0.75584 0.53191 1.07419</span></span></code></pre></div>
+</div>
+<div id="coverage-rate-cr-calculation" class="section level2">
+<h2>5. Coverage-rate (CR) calculation</h2>
+<p>Finally, we evaluate whether the true OR = 1.5 lies within the 95%
+confidence intervals.</p>
+<ul>
+<li><p>Coverage is computed as the percentage of simulation replicates
+whose CI covers the true OR.</p></li>
+<li><p>Good coverage (~95%) indicates that the variance estimator is
+accurate.</p></li>
+<li><p>Naïve estimates typically show attenuation bias and poor
+coverage, while corrected estimates should recover the true slope with
+coverage close to the nominal level.</p></li>
+</ul>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>inside_ci <span class="ot">=</span> <span class="cf">function</span>(tab, i, <span class="at">truth =</span> OR_true) {</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  ci <span class="ot">=</span> tab[i , <span class="fu">c</span>(<span class="st">&quot;CI.low&quot;</span>, <span class="st">&quot;CI.high&quot;</span>)]</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  ci[<span class="dv">1</span>] <span class="sc">&lt;=</span> truth <span class="sc">&amp;&amp;</span> truth <span class="sc">&lt;=</span> ci[<span class="dv">2</span>]</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>}</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>row_z1 <span class="ot">=</span> <span class="fu">which</span>(<span class="fu">rownames</span>(avg_naive) <span class="sc">==</span> <span class="st">&quot;z1&quot;</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>row_z2 <span class="ot">=</span> <span class="fu">which</span>(<span class="fu">rownames</span>(avg_naive) <span class="sc">==</span> <span class="st">&quot;z2&quot;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>coverage <span class="ot">=</span> <span class="cf">function</span>(tab_list, row) {</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">sapply</span>(tab_list, <span class="cf">function</span>(tab) <span class="fu">inside_ci</span>(tab, row))) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>}</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>cov_z1_naive <span class="ot">=</span> <span class="fu">coverage</span>(naive_tabs, row_z1)</span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>cov_z1_corr <span class="ot">=</span> <span class="fu">coverage</span>(corrected_tabs, row_z1)</span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>cov_z2_naive <span class="ot">=</span> <span class="fu">coverage</span>(naive_tabs, row_z2)</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>cov_z2_corr <span class="ot">=</span> <span class="fu">coverage</span>(corrected_tabs, row_z2)</span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Coverage of TRUE OR = 1.5 for error-prone exposure z1:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; Coverage of TRUE OR = 1.5 for error-prone exposure z1:</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  • Naive                 : %5.1f %%</span><span class="sc">\n</span><span class="st">&quot;</span>, cov_z1_naive))</span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt;   • Naive                 :  77.0 %</span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  • Regression Calibration: %5.1f %%</span><span class="sc">\n</span><span class="st">&quot;</span>, cov_z1_corr))</span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt;   • Regression Calibration:  92.0 %</span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Coverage of TRUE OR = 1.5 for error-prone exposure z2:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; Coverage of TRUE OR = 1.5 for error-prone exposure z2:</span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  • Naive                 : %5.1f %%</span><span class="sc">\n</span><span class="st">&quot;</span>, cov_z2_naive))</span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="co">#&gt;   • Naive                 :  76.0 %</span></span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  • Regression Calibration: %5.1f %%</span><span class="sc">\n</span><span class="st">&quot;</span>, cov_z2_corr))</span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="co">#&gt;   • Regression Calibration:  96.0 %</span></span></code></pre></div>
+</div>
+<div id="data-simulation-for-internal" class="section level2">
+<h2>Data Simulation for Internal</h2>
+</div>
+<div id="setup-1" class="section level2">
+<h2>1. Setup</h2>
+<p>In this section we load packages, fix the seed, and define helper
+functions. We set the true slope <span class="math inline">\(\beta\)</span> = log(1.5), corresponding to a true
+odds ratio (OR) of 1.5 for each error-prone exposure.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">library</span>(mgcv)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co"># Helper for measurement error</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>add_err <span class="ot">=</span> <span class="cf">function</span>(v, <span class="at">sd =</span> <span class="fu">sqrt</span>(<span class="fl">0.4</span>)) v <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">length</span>(v), <span class="dv">0</span>, sd)</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co"># True slope and OR</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>beta <span class="ot">=</span> <span class="fu">log</span>(<span class="fl">1.5</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>OR_true <span class="ot">=</span> <span class="fl">1.5</span></span></code></pre></div>
+</div>
+<div id="one-simulation-replicate-for-internal-logistic" class="section level2">
+<h2>2. One simulation replicate for Internal Logistic</h2>
+<p>Here we generate one dataset with both main study and reliability
+information. Replicates are included in the same main_data frame.</p>
+<ul>
+<li><p>x1, x2 are error-prone exposures with 1–4 replicates</p></li>
+<li><p>W1 is a continuous error-free covariate</p></li>
+<li><p>W2 is a binary covariate, dependent on x1</p></li>
+<li><p>Y is generated from a logistic model with slope log(1.5)</p></li>
+</ul>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>simulate_once <span class="ot">=</span> <span class="cf">function</span>() {</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="co"># ---- True covariates ----</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  x <span class="ot">=</span> mgcv<span class="sc">::</span><span class="fu">rmvn</span>(<span class="dv">3000</span>, <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>                  <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="fl">0.3</span>,<span class="fl">0.2</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>                           <span class="fl">0.3</span>,<span class="dv">1</span>,<span class="fl">0.5</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>                           <span class="fl">0.2</span>,<span class="fl">0.5</span>,<span class="dv">1</span>), <span class="at">nrow =</span> <span class="dv">3</span>))</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  </span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>  <span class="co"># Binary W2 depends on x1</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>  w2 <span class="ot">=</span> <span class="fu">sapply</span>(x[,<span class="dv">1</span>], <span class="cf">function</span>(t) {</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>    <span class="cf">if</span> (t <span class="sc">&gt;</span> <span class="fu">median</span>(x[,<span class="dv">1</span>])) <span class="fu">rbinom</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="fl">0.5</span>) <span class="cf">else</span> <span class="fu">rbinom</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="fl">0.3</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>  })</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>  </span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>  <span class="co"># Error-free covariates</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>  W <span class="ot">=</span> <span class="fu">cbind</span>(x[,<span class="dv">3</span>], w2)</span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a>  <span class="fu">colnames</span>(W) <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;W1&quot;</span>, <span class="st">&quot;W2&quot;</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>  </span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>  <span class="co"># ---- Replicate design ----</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>  r <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>,<span class="dv">1500</span>), <span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">500</span>), <span class="fu">rep</span>(<span class="dv">3</span>,<span class="dv">400</span>), <span class="fu">rep</span>(<span class="dv">4</span>,<span class="dv">600</span>))</span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a>  </span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a>  <span class="co"># Replicates for z1</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a>  z1 <span class="ot">=</span> <span class="fu">rbind</span>(</span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">1</span><span class="sc">:</span><span class="dv">1500</span>, <span class="dv">1</span>]), <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">1</span>]), <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">1</span>]), <span class="cn">NA</span>),</span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">1</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">1</span>]))</span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a>  )</span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a>  <span class="fu">colnames</span>(z1) <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">&quot;z1_&quot;</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a>  </span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a>  <span class="co"># Replicates for z2</span></span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a>  z2 <span class="ot">=</span> <span class="fu">rbind</span>(</span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">1</span><span class="sc">:</span><span class="dv">1500</span>, <span class="dv">2</span>]), <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb8-32"><a href="#cb8-32" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">1501</span><span class="sc">:</span><span class="dv">2000</span>, <span class="dv">2</span>]), <span class="cn">NA</span>, <span class="cn">NA</span>),</span>
+<span id="cb8-33"><a href="#cb8-33" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2001</span><span class="sc">:</span><span class="dv">2400</span>, <span class="dv">2</span>]), <span class="cn">NA</span>),</span>
+<span id="cb8-34"><a href="#cb8-34" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">2</span>]), <span class="fu">add_err</span>(x[<span class="dv">2401</span><span class="sc">:</span><span class="dv">3000</span>, <span class="dv">2</span>]))</span>
+<span id="cb8-35"><a href="#cb8-35" tabindex="-1"></a>  )</span>
+<span id="cb8-36"><a href="#cb8-36" tabindex="-1"></a>  <span class="fu">colnames</span>(z2) <span class="ot">=</span> <span class="fu">paste0</span>(<span class="st">&quot;z2_&quot;</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
+<span id="cb8-37"><a href="#cb8-37" tabindex="-1"></a>  </span>
+<span id="cb8-38"><a href="#cb8-38" tabindex="-1"></a>  <span class="co"># ---- Outcome ----</span></span>
+<span id="cb8-39"><a href="#cb8-39" tabindex="-1"></a>  p <span class="ot">=</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="fl">2.65</span> <span class="sc">+</span> beta<span class="sc">*</span><span class="fu">rowSums</span>(x[,<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]) <span class="sc">+</span> beta<span class="sc">*</span>w2)</span>
+<span id="cb8-40"><a href="#cb8-40" tabindex="-1"></a>  Y <span class="ot">=</span> <span class="fu">rbinom</span>(<span class="dv">3000</span>, <span class="dv">1</span>, p)</span>
+<span id="cb8-41"><a href="#cb8-41" tabindex="-1"></a>  </span>
+<span id="cb8-42"><a href="#cb8-42" tabindex="-1"></a>  <span class="co"># ---- Main data with outcome, replicates, covariates ----</span></span>
+<span id="cb8-43"><a href="#cb8-43" tabindex="-1"></a>  main_data <span class="ot">=</span> <span class="fu">data.frame</span>(Y, z1, z2, W)</span>
+<span id="cb8-44"><a href="#cb8-44" tabindex="-1"></a>  </span>
+<span id="cb8-45"><a href="#cb8-45" tabindex="-1"></a>  <span class="co"># ---- Regression calibration ----</span></span>
+<span id="cb8-46"><a href="#cb8-46" tabindex="-1"></a>  res <span class="ot">=</span> <span class="fu">RC_InReliab</span>(</span>
+<span id="cb8-47"><a href="#cb8-47" tabindex="-1"></a>    <span class="at">formula   =</span> Y <span class="sc">~</span> <span class="fu">myz1</span>(z1_1, z1_2, z1_3, z1_4) <span class="sc">+</span></span>
+<span id="cb8-48"><a href="#cb8-48" tabindex="-1"></a>                  <span class="fu">myz2</span>(z2_1, z2_2, z2_3, z2_4) <span class="sc">+</span></span>
+<span id="cb8-49"><a href="#cb8-49" tabindex="-1"></a>                  W1 <span class="sc">+</span> W2,</span>
+<span id="cb8-50"><a href="#cb8-50" tabindex="-1"></a>    <span class="at">main_data =</span> main_data,</span>
+<span id="cb8-51"><a href="#cb8-51" tabindex="-1"></a>    <span class="at">link      =</span> <span class="st">&quot;logistic&quot;</span></span>
+<span id="cb8-52"><a href="#cb8-52" tabindex="-1"></a>  )</span>
+<span id="cb8-53"><a href="#cb8-53" tabindex="-1"></a>  </span>
+<span id="cb8-54"><a href="#cb8-54" tabindex="-1"></a>  <span class="fu">return</span>(res)</span>
+<span id="cb8-55"><a href="#cb8-55" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="simulation-replicate-1" class="section level2">
+<h2>3. 100 simulation replicate</h2>
+<p>We repeat the entire simulation 100 times. Each run returns a results
+object containing two tables:</p>
+<p><strong>uncorrected</strong> = naïve logistic regression ignoring
+measurement error.</p>
+<p><strong>corrected</strong> = regression calibration estimates
+adjusted for error.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>B <span class="ot">=</span> <span class="dv">100</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>results_list <span class="ot">=</span> <span class="fu">replicate</span>(B, <span class="fu">simulate_once</span>(), <span class="at">simplify =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co"># Collect naïve + corrected tables</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>naive_tabs <span class="ot">=</span> <span class="fu">lapply</span>(results_list, <span class="cf">function</span>(x) x<span class="sc">$</span>uncorrected)</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>corrected_tabs <span class="ot">=</span> <span class="fu">lapply</span>(results_list, <span class="cf">function</span>(x) x<span class="sc">$</span>corrected)</span></code></pre></div>
+</div>
+<div id="average-estimates-across-simulations-1" class="section level2">
+<h2>4. Average estimates across simulations</h2>
+<p>We compute the Monte Carlo average of the parameter estimates across
+the 100 runs.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>avg_naive <span class="ot">=</span> <span class="fu">Reduce</span>(<span class="st">&quot;+&quot;</span>, naive_tabs) <span class="sc">/</span> B</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>avg_corrected <span class="ot">=</span> <span class="fu">Reduce</span>(<span class="st">&quot;+&quot;</span>, corrected_tabs) <span class="sc">/</span> B</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Average Naive Logistic Estimates (B = &quot;</span>, B, <span class="st">&quot;):</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; Average Naive Logistic Estimates (B = 100):</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(avg_naive, <span class="dv">5</span>))</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt;             Estimate Std. Error   z value Pr(&gt;|z|)      OR  CI.low CI.high</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; (Intercept) -2.46347    0.07564 -32.57857  0.00000 0.08536 0.07362 0.09896</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; myz1         0.32896    0.05891   5.58205  0.00001 1.39137 1.23960 1.56175</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; myz2         0.31140    0.06348   4.90541  0.00038 1.36817 1.20808 1.54949</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; W1           0.45731    0.07129   6.41244  0.00000 1.58342 1.37684 1.82102</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; W2           0.44009    0.12598   3.49568  0.01636 1.56768 1.22472 2.00674</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Average Corrected Logistic Estimates (B = &quot;</span>, B, <span class="st">&quot;):</span><span class="sc">\n</span><span class="st">&quot;</span>, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt; Average Corrected Logistic Estimates (B = 100):</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">round</span>(avg_corrected, <span class="dv">5</span>))</span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt;             Estimate Std. Error   z value Pr(&gt;|z|)      OR  CI.low CI.high</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt; (Intercept) -2.46506    0.07559 -32.62875  2.00000 0.08522 0.07352 0.09880</span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt; myz1         0.40418    0.07632   5.29511  0.00003 1.50144 1.29271 1.74396</span></span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co">#&gt; myz2         0.39760    0.08593   4.62977  0.00093 1.49393 1.26225 1.76824</span></span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co">#&gt; W1           0.40044    0.07559   5.29969  0.00005 1.49629 1.29017 1.73539</span></span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a><span class="co">#&gt; W2           0.41099    0.12687   3.24107  0.02646 1.52313 1.18781 1.95316</span></span></code></pre></div>
+</div>
+<div id="coverage-rate-cr-calculation-1" class="section level2">
+<h2>5. Coverage-rate (CR) calculation</h2>
+<p>Finally, we evaluate whether the true OR = 1.5 lies within the 95%
+confidence intervals.</p>
+<ul>
+<li><p>Coverage is computed as the percentage of simulation replicates
+whose CI covers the true OR.</p></li>
+<li><p>Good coverage (~95%) indicates that the variance estimator is
+accurate.</p></li>
+<li><p>Naïve estimates typically show attenuation bias and poor
+coverage, while corrected estimates should recover the true slope with
+coverage close to the nominal level.</p></li>
+</ul>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>inside_ci <span class="ot">=</span> <span class="cf">function</span>(tab, i, <span class="at">truth =</span> OR_true) {</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  ci <span class="ot">=</span> tab[i , <span class="fu">c</span>(<span class="st">&quot;CI.low&quot;</span>, <span class="st">&quot;CI.high&quot;</span>)]</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  ci[<span class="dv">1</span>] <span class="sc">&lt;=</span> truth <span class="sc">&amp;&amp;</span> truth <span class="sc">&lt;=</span> ci[<span class="dv">2</span>]</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>}</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>row_z1 <span class="ot">=</span> <span class="fu">which</span>(<span class="fu">rownames</span>(avg_naive) <span class="sc">==</span> <span class="st">&quot;myz1&quot;</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>row_z2 <span class="ot">=</span> <span class="fu">which</span>(<span class="fu">rownames</span>(avg_naive) <span class="sc">==</span> <span class="st">&quot;myz2&quot;</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a>coverage <span class="ot">=</span> <span class="cf">function</span>(tab_list, row) {</span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">sapply</span>(tab_list, <span class="cf">function</span>(tab) <span class="fu">inside_ci</span>(tab, row))) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a>}</span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>cov_z1_naive <span class="ot">=</span> <span class="fu">coverage</span>(naive_tabs, row_z1)</span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a>cov_z1_corr <span class="ot">=</span> <span class="fu">coverage</span>(corrected_tabs, row_z1)</span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>cov_z2_naive <span class="ot">=</span> <span class="fu">coverage</span>(naive_tabs, row_z2)</span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>cov_z2_corr <span class="ot">=</span> <span class="fu">coverage</span>(corrected_tabs, row_z2)</span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Coverage of TRUE OR = 1.5 for error-prone exposure z1:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a><span class="co">#&gt; Coverage of TRUE OR = 1.5 for error-prone exposure z1:</span></span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  • Naive                 : %5.1f %%</span><span class="sc">\n</span><span class="st">&quot;</span>, cov_z1_naive))</span>
+<span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a><span class="co">#&gt;   • Naive                 :  73.0 %</span></span>
+<span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  • Regression Calibration: %5.1f %%</span><span class="sc">\n</span><span class="st">&quot;</span>, cov_z1_corr))</span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a><span class="co">#&gt;   • Regression Calibration:  96.0 %</span></span>
+<span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a></span>
+<span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Coverage of TRUE OR = 1.5 for error-prone exposure z2:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a><span class="co">#&gt; Coverage of TRUE OR = 1.5 for error-prone exposure z2:</span></span>
+<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  • Naive                 : %5.1f %%</span><span class="sc">\n</span><span class="st">&quot;</span>, cov_z2_naive))</span>
+<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a><span class="co">#&gt;   • Naive                 :  70.0 %</span></span>
+<span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  • Regression Calibration: %5.1f %%</span><span class="sc">\n</span><span class="st">&quot;</span>, cov_z2_corr))</span>
+<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a><span class="co">#&gt;   • Regression Calibration:  92.0 %</span></span></code></pre></div>
+</div>
+<div id="summary" class="section level2">
+<h2>Summary</h2>
+<p>This document illustrates the use of the RegCalReliab package for
+regression calibration under measurement error in logistic regression
+models. Two study designs are demonstrated:</p>
+<ul>
+<li><p>External reliability studies, where replicate measurements are
+collected on a separate sample.</p></li>
+<li><p>Internal reliability studies, where replicates are collected
+within the main study.</p></li>
+</ul>
+<p>In both cases, we simulate data with two error-prone exposures (z1,
+z2) and two error-free covariates (W1, W2). The true odds ratio for each
+exposure is set to 1.5.</p>
+<p>Key findings from the simulations:</p>
+<ul>
+<li><p>Naïve logistic regression, which ignores measurement error, shows
+attenuation bias (estimates biased toward the null) and poor confidence
+interval coverage.</p></li>
+<li><p>Regression calibration corrects for the bias, yielding average
+estimates closer to the true odds ratio.</p></li>
+<li><p>Coverage probabilities of the 95% confidence intervals for
+regression calibration are close to the nominal level (~ 95%),
+indicating that the method recovers valid inference under both external
+and internal reliability designs.</p></li>
+</ul>
+<p>Overall, the document demonstrates that regression calibration is an
+effective and practical method for addressing measurement error in
+regression models, and the RegCalReliab package provides a unified
+framework for implementation in both external and internal reliability
+studies.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
